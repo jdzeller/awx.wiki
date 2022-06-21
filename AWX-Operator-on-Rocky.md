@@ -130,5 +130,14 @@ spec:
 ### Manaully run migrations
 `awx-manage migrate --noinput`
 
+## Request TLS Cert
+### Create CSR
+`openssl req -newkey rsa:4096 -nodes -keyout awxuispriv.key -out awxuiscsr.csr`
+
+### Obtain certificate from InCommon
+
+### Generate kubernetes secret
+`kubectl create secret tls awx-ssl-secret --cert=ursulapub.cer --key=ursulapriv.key`
+
 ### Get admin password
 `kubectl get secret awx-uis-admin-password -o jsonpath="{.data.password}" | base64 --decode`
