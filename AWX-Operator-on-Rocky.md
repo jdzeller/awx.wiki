@@ -49,12 +49,28 @@ namespace: awx
 ### Set namespace
 `kubectl config set-context --current --namespace=awx`
 
-### create awx-uis.yaml with the contents in the other file. Make sure to uncomment section in kustomzation.yaml to enable the file as well
+### create awx-uis.yaml with the contents in the other file.
+```
+---
+apiVersion: awx.ansible.com/v1beta1
+kind: AWX
+metadata:
+  name: awx-uis
+spec:
+  service_type: nodeport
+  ingress_type: ingress
+  #ingress_tls_secret: awx-ssl-secret
+  hostname: <hostname>
+```
 
-./kustomize build . | kubectl apply -f -
+### Uncomment the following line in kustomization.yaml
+`#- awx-uis.yaml`
 
-# View the operator beginning to create resources
-kubectl get pods -l "app.kubernetes.io/managed-by=awx-operator"
+### Reapply kustomization
+`./kustomize build . | kubectl apply -f -`
 
-# View running services the operator is spinning up.
-kubectl get svc -l "app.kubernetes.io/managed-by=awx-operator"
+### View the operator beginning to create resources
+`kubectl get pods -l "app.kubernetes.io/managed-by=awx-operator"`
+
+### View running services the operator is spinning up.
+`kubectl get svc -l "app.kubernetes.io/managed-by=awx-operator"`
