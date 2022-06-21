@@ -3,12 +3,15 @@
 sudo dnf install git epel-release
 sudo dnf upgrade
 ```
+
 ### Install snapd
+```
 sudo dnf install snapd
 sudo systemctl enable --now snapd.socket
-# Enable classic snap support
+# Enables classic snap support
 sudo ln -s /var/lib/snapd/snap /snap
 sudo snap install microk8s --classic
+```
 sudo usermod -a -G microk8s <username>
 microk8s enable storage dns ingress
 sudo snap alias microk8s.kubectl kubectl
