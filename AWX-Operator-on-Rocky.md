@@ -43,13 +43,13 @@ namespace: awx
 ### Apply Kustomization to install AWX-Operator
 `./kustomize build . | kubectl apply -f -`
 
-# View pods 
-kubectl get pods -n awx
+### View pods 
+`kubectl get pods -n awx`
 
-# Set namespace
-kubectl config set-context --current --namespace=awx
+### Set namespace
+`kubectl config set-context --current --namespace=awx`
 
-# create awx-uis.yaml with the contents in the other file. Make sure to uncomment section in kustomzation.yaml to enable the file as well
+### create awx-uis.yaml with the contents in the other file. Make sure to uncomment section in kustomzation.yaml to enable the file as well
 
 ./kustomize build . | kubectl apply -f -
 
