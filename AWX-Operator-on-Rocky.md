@@ -137,7 +137,7 @@ spec:
 ### Obtain certificate from InCommon
 
 ### Generate kubernetes secret
-`kubectl create secret tls awx-ssl-secret --cert=ursulapub.cer --key=ursulapriv.key`
+`kubectl create secret tls awx-ssl-secret --cert=awxuispub.cer --key=awxuispriv.key`
 
 ### Get admin password
 `kubectl get secret awx-uis-admin-password -o jsonpath="{.data.password}" | base64 --decode`
