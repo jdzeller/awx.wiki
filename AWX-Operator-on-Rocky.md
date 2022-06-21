@@ -1,5 +1,6 @@
 ### Install EPEL repository on Rocky Linux
 `sudo dnf install git epel-release`
+
 `sudo dnf upgrade`
 
 ### Install snapd
