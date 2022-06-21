@@ -59,7 +59,7 @@ metadata:
 spec:
   service_type: nodeport
   ingress_type: ingress
-  #ingress_tls_secret: awx-ssl-secret
+  ingress_tls_secret: awx-ssl-secret
   hostname: <hostname>
 ```
 
@@ -74,3 +74,58 @@ spec:
 
 ### View running services the operator is spinning up.
 `kubectl get svc -l "app.kubernetes.io/managed-by=awx-operator"`
+
+## Setup ingress and egress access
+### Create ingress.yaml
+```
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: awx-ingress
+  annotations:
+spec:
+  rules:
+    - host: <hostname>
+      http:
+        paths:
+        - path: /
+          pathType: Prefix
+          backend:
+            service:
+              name: awx-uis-web
+              port:
+                number: <replace with port #>
+```
+
+### Create egress.yaml
+```
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-all-egress
+spec:
+  podSelector: {}
+  egress:
+  - {}
+  policyTypes:
+  - Egress
+```
+
+### Add the new files to kustomization.yaml
+```
+- awx-uis.yaml
+- ingress.yaml
+- egress.yaml
+```
+
+### Reapply kustomization
+`./kustomize build . | kubectl apply -f -`
+
+## There is a bug that forces migrations to have to be run manually
+### Get shell access to the web container in the main AWX Pod
+`kubectl exec -i -t <awx-pod-name> --container awx-uis-web -- /bin/bash`
+
+### Manaully run migrations
+`awx-manage migrate --noinput`
