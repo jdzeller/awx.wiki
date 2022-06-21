@@ -1,4 +1,4 @@
-sudo dnf install git epel-release
+```sudo dnf install git epel-release
 sudo dnf upgrade
 sudo dnf install snapd
 sudo systemctl enable --now snapd.socket
