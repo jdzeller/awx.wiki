@@ -22,8 +22,26 @@ sudo snap alias microk8s.kubectl kubectl
 ```
 curl -s "https://raw.githubusercontent.com/kubernetes-sigs/kustomize/master/hack/install_kustomize.sh"  | bash
 ```
-# Create kustomization.yaml in current working directory with the contents
-./kustomize build . | kubectl apply -f -
+### Create kustomization.yaml in current working directory with the contents
+```
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  # Find the latest tag here: https://github.com/ansible/awx-operator/releases
+  - github.com/ansible/awx-operator/config/default?ref=<tag>
+  # Add this extra line:
+  #- awx-uis.yaml
+
+# Set the image tags to match the git version from above
+images:
+  - name: quay.io/ansible/awx-operator
+    newTag: <tag>
+
+# Specify a custom namespace in which to install AWX
+namespace: awx
+```
+### Apply Kustomization to install AWX-Operator
+`./kustomize build . | kubectl apply -f -`
 
 # View pods 
 kubectl get pods -n awx
