@@ -129,3 +129,6 @@ spec:
 
 ### Manaully run migrations
 `awx-manage migrate --noinput`
+
+### Get admin password
+`kubectl get secret awx-uis-admin-password -o jsonpath="{.data.password}" | base64 --decode`
