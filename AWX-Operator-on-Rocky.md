@@ -140,4 +140,4 @@ spec:
 `kubectl create secret tls awx-ssl-secret --cert=awxpub.cer --key=awxpriv.key`
 
 ### Get admin password
-`kubectl get secret awx-uis-admin-password -o jsonpath="{.data.password}" | base64 --decode`
+`kubectl get secret awx-namespace-admin-password -o jsonpath="{.data.password}" | base64 --decode`
