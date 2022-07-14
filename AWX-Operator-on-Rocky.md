@@ -115,7 +115,7 @@ spec:
 
 ### Add the new files to kustomization.yaml
 ```
-- awx-uis.yaml
+- awx-namespace.yaml
 - ingress.yaml
 - egress.yaml
 ```
