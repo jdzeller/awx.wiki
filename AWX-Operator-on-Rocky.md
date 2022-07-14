@@ -30,7 +30,7 @@ resources:
   # Find the latest tag here: https://github.com/ansible/awx-operator/releases
   - github.com/ansible/awx-operator/config/default?ref=<tag>
   # Add this extra line:
-  #- awx-uis.yaml
+  #- awx-namespace.yaml
 
 # Set the image tags to match the git version from above
 images:
@@ -49,13 +49,13 @@ namespace: awx
 ### Set namespace
 `kubectl config set-context --current --namespace=awx`
 
-### create awx-uis.yaml with the contents in the other file.
+### create awx-namespace.yaml with the contents in the other file.
 ```
 ---
 apiVersion: awx.ansible.com/v1beta1
 kind: AWX
 metadata:
-  name: awx-uis
+  name: awx-namespace
 spec:
   service_type: nodeport
   ingress_type: ingress
@@ -64,7 +64,7 @@ spec:
 ```
 
 ### Uncomment the following line in kustomization.yaml
-`#- awx-uis.yaml`
+`#- awx-namespace.yaml`
 
 ### Reapply kustomization
 `./kustomize build . | kubectl apply -f -`
@@ -93,7 +93,7 @@ spec:
           pathType: Prefix
           backend:
             service:
-              name: awx-uis-web
+              name: awx-namespace-web
               port:
                 number: <replace with port #>
 ```
@@ -125,19 +125,19 @@ spec:
 
 ## There is a bug that forces migrations to have to be run manually
 ### Get shell access to the web container in the main AWX Pod
-`kubectl exec -i -t <awx-pod-name> --container awx-uis-web -- /bin/bash`
+`kubectl exec -i -t <awx-pod-name> --container awx-namespace-web -- /bin/bash`
 
 ### Manaully run migrations
 `awx-manage migrate --noinput`
 
 ## Request TLS Cert
 ### Create CSR
-`openssl req -newkey rsa:4096 -nodes -keyout awxuispriv.key -out awxuiscsr.csr`
+`openssl req -newkey rsa:4096 -nodes -keyout awxpriv.key -out awxcsr.csr`
 
 ### Obtain certificate from InCommon
 
 ### Generate kubernetes secret
-`kubectl create secret tls awx-ssl-secret --cert=awxuispub.cer --key=awxuispriv.key`
+`kubectl create secret tls awx-ssl-secret --cert=awxpub.cer --key=awxpriv.key`
 
 ### Get admin password
 `kubectl get secret awx-uis-admin-password -o jsonpath="{.data.password}" | base64 --decode`
