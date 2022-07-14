@@ -125,7 +125,7 @@ spec:
 ### Reapply kustomization
 `./kustomize build . | kubectl apply -f -`
 
-## There is a bug that forces migrations to have to be run manually
+## There is a bug that forces migrations to have to be run manually on new intall
 ### Get shell access to the web container in the main AWX Pod
 `kubectl exec -i -t <awx-pod-name> --container awx-namespace-web -- /bin/bash`
 
