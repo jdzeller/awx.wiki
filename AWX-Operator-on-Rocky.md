@@ -40,7 +40,7 @@ images:
 # Specify a custom namespace in which to install AWX
 namespace: awx
 ```
-Change <tag> to reflect the current release number
+Change '<tag>' to reflect the current release number
 
 ### Apply Kustomization to install AWX-Operator
 `./kustomize build . | kubectl apply -f -`
