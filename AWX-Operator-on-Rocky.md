@@ -136,7 +136,7 @@ spec:
 ### Create CSR
 `openssl req -newkey rsa:4096 -nodes -keyout awxpriv.key -out awxcsr.csr`
 
-### Obtain certificate from InCommon
+### Obtain certificate from Issuer
 
 ### Generate kubernetes secret
 `kubectl create secret tls awx-ssl-secret --cert=awxpub.cer --key=awxpriv.key`
